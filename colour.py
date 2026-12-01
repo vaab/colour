@@ -57,6 +57,7 @@ RGB_TO_COLOR_NAMES = {
     (0, 0, 255): ['Blue'],
     (0, 100, 0): ['DarkGreen'],
     (0, 128, 0): ['Green'],
+    (0, 128, 128): ['Teal'],
     (0, 139, 139): ['DarkCyan'],
     (0, 191, 255): ['DeepSkyBlue'],
     (0, 206, 209): ['DarkTurquoise'],

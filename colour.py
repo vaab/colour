@@ -415,6 +415,8 @@ def rgb2hsl(rgb):
 
     >>> rgb2hsl((0.9999999999999999, 1.0, 0.9999999999999994))
     (0.0, 0.0, 0.999...)
+    >>> hsl2rgb(rgb2hsl((0.0, 1.0, 0.0)))
+    (0.0, 1.0, 0.0)
 
     Of course:
 
@@ -458,16 +460,12 @@ def rgb2hsl(rgb):
     else:
         s = diff / (2.0 - vsum)
 
-    dr = (((vmax - r) / 6) + (diff / 2)) / diff
-    dg = (((vmax - g) / 6) + (diff / 2)) / diff
-    db = (((vmax - b) / 6) + (diff / 2)) / diff
-
     if r == vmax:
-        h = db - dg
+        h = (g - b) / (6.0 * diff)
     elif g == vmax:
-        h = (1.0 / 3) + dr - db
+        h = (1.0 / 3) + (b - r) / (6.0 * diff)
     elif b == vmax:
-        h = (2.0 / 3) + dg - dr
+        h = (2.0 / 3) + (r - g) / (6.0 * diff)
 
     if h < 0: h += 1
     if h > 1: h -= 1
